@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roland Barthes — Il piacere del testo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#f5f0e6;
+    --parchment-dark:#eae1cf;
+    --ink:#2b2620;
+    --ink-soft:#5a5248;
+    --red:#8b1a1a;
+    --gold:#a98b3f;
+    --line:#d8cdb4;
+    --card:#fbf8f1;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Lora',serif;
+    line-height:1.65;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(169,139,63,0.06), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(139,26,26,0.05), transparent 40%);
+  }
+  h1,h2,h3,h4{
+    font-family:'Cinzel',serif;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    margin:0 0 .4em;
+  }
+  .kw{color:var(--red); font-weight:600;}
+  a{color:var(--red);}
+
+  /* HERO */
+  header.hero{
+    padding:4.5rem 1.5rem 3rem;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  header.hero .eyebrow{
+    font-family:'Cinzel',serif;
+    text-transform:uppercase;
+    letter-spacing:.25em;
+    font-size:.72rem;
+    color:var(--gold);
+    margin-bottom:1rem;
+  }
+  header.hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    margin-bottom:.3rem;
+  }
+  header.hero .dates{
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:1rem;
+    margin-bottom:1.3rem;
+  }
+  header.hero .tagline{
+    max-width:640px;
+    margin:0 auto;
+    font-size:1.15rem;
+    font-style:italic;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:1rem 0;
+  }
+
+  /* NAV */
+  nav.tabs{
+    position:sticky; top:0; z-index:50;
+    background:var(--parchment);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:.3rem;
+    padding:.7rem 1rem;
+    backdrop-filter:blur(2px);
+  }
+  nav.tabs button{
+    font-family:'Cinzel',serif;
+    background:none;
+    border:1px solid transparent;
+    color:var(--ink-soft);
+    font-size:.78rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:.55rem 1rem;
+    cursor:pointer;
+    border-radius:2px;
+    transition:.2s;
+  }
+  nav.tabs button:hover{ color:var(--red); }
+  nav.tabs button.active{
+    color:var(--red);
+    border-color:var(--red);
+    background:rgba(139,26,26,0.06);
+  }
+
+  main{ max-width:960px; margin:0 auto; padding:2.5rem 1.5rem 5rem; }
+  section.panel{ display:none; animation:fade .4s ease; }
+  section.panel.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  section.panel > .intro{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:720px;
+    margin-bottom:2.2rem;
+  }
+
+  /* BIOGRAFIA timeline */
+  .timeline{ position:relative; padding-left:2rem; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px;
+    width:2px; background:var(--line);
+  }
+  .tl-item{ position:relative; padding-bottom:1.9rem; }
+  .tl-item::before{
+    content:''; position:absolute; left:-2rem; top:4px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--card); border:2px solid var(--red);
+  }
+  .tl-item .yr{ font-family:'Cinzel',serif; color:var(--red); font-size:.85rem; letter-spacing:.05em; }
+  .tl-item h4{ margin:.15rem 0 .3rem; font-size:1.05rem; }
+  .tl-item p{ margin:0; color:var(--ink-soft); font-size:.96rem; }
+
+  /* CARDS GRID (opere) */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.1rem; }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1.3rem 1.4rem;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card .yr-badge{
+    display:inline-block;
+    font-family:'Cinzel',serif;
+    font-size:.72rem;
+    color:#fff;
+    background:var(--red);
+    padding:.2rem .55rem;
+    border-radius:2px;
+    letter-spacing:.05em;
+    margin-bottom:.6rem;
+  }
+  .card h4{ font-size:1.08rem; margin-bottom:.15rem; }
+  .card .fr{ font-style:italic; color:var(--ink-soft); font-size:.88rem; margin-bottom:.6rem; }
+  .card p{ margin:0; font-size:.92rem; color:var(--ink-soft); }
+
+  /* ACCORDION idee guida */
+  .accordion{ display:flex; flex-direction:column; gap:.7rem; }
+  .acc-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .acc-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 1.3rem;
+    cursor:pointer;
+    font-family:'Cinzel',serif;
+    font-size:1rem;
+    color:var(--ink);
+  }
+  .acc-head .num{ color:var(--red); margin-right:.6rem; font-size:.85rem; }
+  .acc-head .chev{ transition:.25s; color:var(--gold); font-size:1.1rem; }
+  .acc-item.open .chev{ transform:rotate(45deg); }
+  .acc-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .35s ease;
+    padding:0 1.3rem;
+  }
+  .acc-item.open .acc-body{ padding-bottom:1.2rem; }
+  .acc-body p{ margin:.3rem 0; color:var(--ink-soft); font-size:.96rem; }
+  .acc-body .quote{
+    border-left:3px solid var(--red);
+    padding:.5rem 0 .5rem 1rem;
+    margin:.8rem 0;
+    font-style:italic;
+    color:var(--ink);
+    font-size:.95rem;
+  }
+
+  /* PULL-QUOTE (citazioni ampie, sezione Piacere del testo) */
+  .pullquote{
+    position:relative;
+    max-width:640px;
+    margin:2.2rem auto;
+    padding:1.6rem 2.4rem;
+    text-align:center;
+  }
+  .pullquote::before{
+    content:'“';
+    display:block;
+    font-family:'Cinzel',serif;
+    font-size:3.2rem;
+    line-height:1;
+    color:var(--red);
+    opacity:.35;
+    margin-bottom:-.6rem;
+  }
+  .pullquote blockquote{
+    margin:0;
+    font-family:'Lora',serif;
+    font-style:italic;
+    font-size:1.28rem;
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .pullquote cite{
+    display:block;
+    margin-top:.9rem;
+    font-family:'Cinzel',serif;
+    font-style:normal;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .pullquote::after{
+    content:'';
+    display:block;
+    width:40px;
+    height:2px;
+    background:var(--red);
+    opacity:.5;
+    margin:1.1rem auto 0;
+  }
+  .quote-note{
+    max-width:640px;
+    margin:.2rem auto 0;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  /* TABELLA RIASSUNTIVA */
+  .summary-table-wrap{
+    max-width:760px;
+    margin:2.4rem auto 0;
+    overflow-x:auto;
+  }
+  table.summary-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border:1px solid var(--line);
+    font-size:.92rem;
+  }
+  table.summary-table caption{
+    font-family:'Cinzel',serif;
+    font-size:.8rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    text-align:center;
+    padding-bottom:.9rem;
+  }
+  table.summary-table th, table.summary-table td{
+    padding:.75rem 1rem;
+    border-bottom:1px solid var(--line);
+    text-align:left;
+    vertical-align:top;
+  }
+  table.summary-table thead th{
+    font-family:'Cinzel',serif;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--ink);
+  }
+  table.summary-table thead th.col-plaisir{ background:var(--gold); color:#3a2f10; }
+  table.summary-table thead th.col-jouissance{ background:var(--red); }
+  table.summary-table tbody th{
+    font-family:'Cinzel',serif;
+    font-weight:600;
+    font-size:.82rem;
+    color:var(--ink);
+    background:var(--parchment-dark);
+    white-space:nowrap;
+  }
+  table.summary-table td{ color:var(--ink-soft); }
+  table.summary-table tbody tr:last-child th,
+  table.summary-table tbody tr:last-child td{ border-bottom:none; }
+  table.summary-table tbody tr:nth-child(even){ background:rgba(169,139,63,0.05); }
+
+  /* PIACERE DEL TESTO comparativo */
+  .compare{
+    display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;
+    margin-top:1.5rem;
+  }
+  @media (max-width:640px){ .compare{ grid-template-columns:1fr; } }
+  .compare .col{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1.4rem;
+  }
+  .compare .col h3{ font-size:1.15rem; text-align:center; }
+  .compare .col.plaisir h3{ color:var(--ink); }
+  .compare .col.jouissance h3{ color:var(--red); }
+  .compare .col ul{ padding-left:1.1rem; margin:.8rem 0 0; color:var(--ink-soft); font-size:.92rem; }
+  .compare .col li{ margin-bottom:.5rem; }
+  .vs{
+    text-align:center; font-family:'Cinzel',serif; color:var(--gold);
+    font-size:.85rem; letter-spacing:.15em; margin:1.4rem 0 .3rem;
+  }
+
+  /* GLOSSARIO */
+  .glossary-search{
+    width:100%; padding:.8rem 1rem;
+    font-family:'Lora',serif; font-size:1rem;
+    border:1px solid var(--line); border-radius:4px;
+    background:var(--card); color:var(--ink);
+    margin-bottom:1.6rem;
+  }
+  .glossary-search:focus{ outline:none; border-color:var(--red); }
+  dl.gloss{ display:flex; flex-direction:column; gap:0; }
+  .gloss-entry{
+    padding:1rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .gloss-entry dt{
+    font-family:'Cinzel',serif;
+    color:var(--red);
+    font-size:1rem;
+    margin-bottom:.35rem;
+  }
+  .gloss-entry dd{
+    margin:0; color:var(--ink-soft); font-size:.95rem;
+  }
+  .gloss-empty{ text-align:center; color:var(--ink-soft); font-style:italic; padding:2rem 0; display:none;}
+
+  /* SOURCES */
+  .sources{
+    margin-top:3rem;
+    border-top:1px solid var(--line);
+    padding-top:1.5rem;
+    font-size:.85rem;
+    color:var(--ink-soft);
+  }
+  .sources h4{ font-size:.85rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); }
+  .sources ul{ padding-left:1.2rem; margin:.5rem 0 0; }
+  .sources li{ margin-bottom:.3rem; }
+
+  footer{
+    text-align:center;
+    padding:2rem 1rem 3rem;
+    font-family:'Cinzel',serif;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Critica letteraria · Semiologia · Post-strutturalismo</div>
+  <h1>Roland Barthes</h1>
+  <div class="dates">Cherbourg, 1915 — Parigi, 1980</div>
+  <div class="tagline">«Ciò che io cerco nel racconto che mi vien fatto non è tanto la fabula, quanto la scrittura stessa del piacere.»</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="bio" class="active">Biografia</button>
+  <button data-tab="opere">Opere principali</button>
+  <button data-tab="idee">L'idea di letteratura</button>
+  <button data-tab="piacere">Il piacere del testo</button>
+  <button data-tab="glossario">Glossario</button>
+</nav>
+
+<main>
+
+  <!-- BIOGRAFIA -->
+  <section class="panel active" id="bio">
+    <p class="intro">Un percorso intellettuale irrequieto, che attraversa lo strutturalismo, la semiologia e infine una scrittura sempre più personale e frammentaria, «a cavallo tra filosofia e letteratura».</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="yr">1915</div>
+        <h4>Nascita a Cherbourg</h4>
+        <p>Roland Barthes nasce in Normandia. L'infanzia trascorre segnata dalla morte precoce del padre e da un legame profondissimo con la madre, che lo accompagnerà per tutta la vita.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">Anni '30-'40</div>
+        <h4>Studi e tubercolosi</h4>
+        <p>Si laurea alla Sorbona in letteratura classica e poi in grammatica e filologia. La malattia lo costringe a lunghi soggiorni in sanatorio, che rallentano ma non fermano la sua formazione intellettuale.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1953</div>
+        <h4><span class="kw">Le degré zéro de l'écriture</span></h4>
+        <p>Il primo grande saggio: la scrittura come scelta storica e sociale, non semplice strumento neutro. Segna l'inizio della fase più propriamente strutturalista.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1957</div>
+        <h4><span class="kw">Mythologies</span></h4>
+        <p>Raccolta di brevi saggi sulla cultura di massa francese (pubblicità, moda, spettacolo), letta come sistema di segni: nasce qui la sua vocazione semiologica.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1967-68</div>
+        <h4>«<span class="kw">La morte dell'autore</span>»</h4>
+        <p>L'articolo che rivoluziona la critica letteraria francese: l'autore non è più garante del senso del testo, che appartiene ora al lettore.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1970</div>
+        <h4><span class="kw">S/Z</span></h4>
+        <p>Analisi minuziosa, frase per frase, della novella <em>Sarrasine</em> di Balzac. È il testo-chiave della svolta post-strutturalista, con la celebre distinzione fra testo leggibile e testo scrivibile.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1973</div>
+        <h4><span class="kw">Le plaisir du texte</span></h4>
+        <p>Barthes, ormai stanco del rigore del codice strutturalista, introduce la nozione di piacere del testo, distinguendo testi di piacere e testi di godimento.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1977</div>
+        <h4>Collège de France</h4>
+        <p>Ottiene la cattedra di Semiologia Letteraria. Nello stesso anno muore la madre e pubblica i <em>Fragments d'un discours amoureux</em>.</p>
+      </div>
+      <div class="tl-item">
+        <div class="yr">1980</div>
+        <h4><span class="kw">La chambre claire</span> e la morte</h4>
+        <p>Scrive il suo ultimo libro, dedicato alla fotografia, nel breve intervallo fra la morte della madre e la propria. Muore a Parigi il 26 marzo 1980, in seguito a un incidente stradale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERE PRINCIPALI -->
+  <section class="panel" id="opere">
+    <p class="intro">Le tappe fondamentali di una produzione che attraversa linguistica, semiologia, critica letteraria e infine una scrittura del sé sempre più frammentaria.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="yr-badge">1953</span>
+        <h4>Il grado zero della scrittura</h4>
+        <div class="fr">Le degré zéro de l'écriture</div>
+        <p>La scrittura come «forma» storicamente e socialmente connotata, distinta sia dalla lingua che dallo stile individuale.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1957</span>
+        <h4>Miti d'oggi</h4>
+        <div class="fr">Mythologies</div>
+        <p>Analisi semiologica dei fenomeni della cultura popolare: il mito come parola che naturalizza l'ideologia.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1964</span>
+        <h4>Saggi critici</h4>
+        <div class="fr">Essais critiques</div>
+        <p>Raccolta di interventi sulla nouvelle critique, in polemica con la critica accademica tradizionale (celebre lo scontro con Raymond Picard).</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1966</span>
+        <h4>Critica e verità</h4>
+        <div class="fr">Critique et vérité</div>
+        <p>Risposta diretta a Picard: rivendica la legittimità di una pluralità di letture di uno stesso testo.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1967</span>
+        <h4>Sistema della moda</h4>
+        <div class="fr">Système de la mode</div>
+        <p>Applicazione degli strumenti semiologici al linguaggio della moda scritta, letto come sistema di segni autonomo.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1970</span>
+        <h4>S/Z</h4>
+        <div class="fr">S/Z</div>
+        <p>Lettura analitica di <em>Sarrasine</em> di Balzac: nasce qui la distinzione fra testo leggibile e testo scrivibile.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1970</span>
+        <h4>L'impero dei segni</h4>
+        <div class="fr">L'empire des signes</div>
+        <p>Un viaggio semiologico nel Giappone, letto come civiltà di segni «vuoti», estranea alla pienezza del senso occidentale.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1973</span>
+        <h4>Il piacere del testo</h4>
+        <div class="fr">Le plaisir du texte</div>
+        <p>Il testo saggio-chiave sulla dimensione edonistica ed erotica della lettura: piacere e godimento del testo.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1975</span>
+        <h4>Roland Barthes secondo Roland Barthes</h4>
+        <div class="fr">Roland Barthes par Roland Barthes</div>
+        <p>Autobiografia frammentaria, scritta in terza persona, che decostruisce dall'interno il genere stesso dell'autobiografia.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1977</span>
+        <h4>Frammenti di un discorso amoroso</h4>
+        <div class="fr">Fragments d'un discours amoureux</div>
+        <p>Il linguaggio dell'innamorato ricostruito per «figure» discontinue, senza narrazione consequenziale.</p>
+      </div>
+      <div class="card">
+        <span class="yr-badge">1980</span>
+        <h4>La camera chiara</h4>
+        <div class="fr">La chambre claire</div>
+        <p>Ultimo libro, dedicato alla fotografia: qui nascono i concetti di <em>studium</em> e <em>punctum</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEE GUIDA -->
+  <section class="panel" id="idee">
+    <p class="intro">I concetti-chiave attraverso cui Barthes ha ridefinito il rapporto fra autore, testo e lettore.</p>
+    <div class="accordion" id="accordion">
+
+      <div class="acc-item open">
+        <div class="acc-head"><span><span class="num">01</span>La morte dell'autore</span><span class="chev">+</span></div>
+        <div class="acc-body">
+          <p>Nel saggio del 1967-68 <span class="kw">La mort de l'auteur</span>, Barthes si oppone alla pratica critica tradizionale, fondata su Sainte-Beuve, che spiega l'opera risalendo alla biografia e alle intenzioni dell'autore.</p>
+          <p>La sua tesi: <span class="kw">l'autore non è il garante ultimo del senso</span> di un testo. Il senso nasce piuttosto nell'incontro fra testo e lettore, che diventa il vero luogo produttivo dell'interpretazione.</p>
+          <div class="quote">«È il linguaggio che parla, non l'autore.»</div>
+          <p>Da qui discende l'importanza crescente, nella critica successiva, della teoria della ricezione: il testo si compie solo nella lettura.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head"><span><span class="num">02</span>Testo leggibile e testo scrivibile</span><span class="chev">+</span></div>
+        <div class="acc-body">
+          <p>In <span class="kw">S/Z</span> (1970) Barthes distingue due modi di essere del testo: il <span class="kw">lisible</span> (leggibile), che il lettore consuma passivamente perché rispetta le convenzioni narrative attese, e lo <span class="kw">scriptible</span> (scrivibile), che chiede al lettore un lavoro attivo, quasi di riscrittura, perché apre a una pluralità di sensi non gerarchizzata.</p>
+          <p>Il testo scrivibile è per Barthes l'ideale verso cui tende la letteratura moderna: un tessuto (dal latino <em>textus</em>) di significanti che il lettore deve percorrere producendo senso, non semplicemente ricevendolo.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head"><span><span class="num">03</span>Semiologia e mitologie</span><span class="chev">+</span></div>
+        <div class="acc-body">
+          <p>Applicando la linguistica strutturale di Saussure oltre il linguaggio verbale, Barthes legge la cultura di massa (pubblicità, sport, spettacolo, moda) come un vastissimo sistema di segni.</p>
+          <p>In <span class="kw">Mythologies</span> (1957) il <span class="kw">mito</span> è definito come una «parola» che naturalizza contenuti storici e ideologici, facendoli apparire come dati eterni e ovvi: compito della semiologia è smascherare questo meccanismo.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head"><span><span class="num">04</span>Piacere e godimento del testo</span><span class="chev">+</span></div>
+        <div class="acc-body">
+          <p>Con <span class="kw">Le plaisir du texte</span> (1973) Barthes si allontana dal rigore sistematico dello strutturalismo per una scrittura più frammentaria e personale, dove l'esperienza della lettura viene descritta in termini corporei ed erotici.</p>
+          <p>Distingue il <span class="kw">plaisir</span> (piacere), legato a un testo che conforta e appaga senza scardinare le competenze culturali del lettore, dalla <span class="kw">jouissance</span> (godimento), un piacere più radicale, quasi destabilizzante, che mette in crisi le certezze storiche, culturali e psicologiche del lettore. Approfondimento nella sezione dedicata.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head"><span><span class="num">05</span>Il biografema</span><span class="chev">+</span></div>
+        <div class="acc-body">
+          <p>In <span class="kw">Sade, Fourier, Loyola</span> (1971) Barthes propone il concetto di <span class="kw">biografema</span>: non la biografia completa e sistematica di un autore, ma pochi dettagli, gusti, inflessioni minime capaci di far rivivere una figura senza pretesa di esaustività o verità definitiva.</p>
+          <div class="quote">«Se fossi uno scrittore, e fossi morto, come mi piacerebbe che la mia vita si riducesse [...] a qualche dettaglio, a qualche gusto, a qualche inflessione: dei "biografemi".»</div>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head"><span><span class="num">06</span>Studium e punctum</span><span class="chev">+</span></div>
+        <div class="acc-body">
+          <p>Nel suo ultimo libro, <span class="kw">La chambre claire</span> (1980), dedicato alla fotografia, Barthes introduce due nozioni divenute fondamentali per la teoria dell'immagine.</p>
+          <p>Lo <span class="kw">studium</span> è l'interesse culturale e informativo che proviamo di fronte a una fotografia, un coinvolgimento medio, educato, condiviso. Il <span class="kw">punctum</span> è invece un dettaglio imprevisto che «punge», ferisce lo spettatore in modo del tutto personale, sottraendosi a ogni codice.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PIACERE DEL TESTO -->
+  <section class="panel" id="piacere">
+    <p class="intro"><span class="kw">Le plaisir du texte</span> (1973) è forse il testo più letto e citato di Barthes nelle scuole: qui la lettura diventa un'esperienza del corpo, non solo dell'intelletto. Barthes scrive un saggio deliberatamente breve e frammentario, in forma di abecedario di annotazioni, perché — dice — ogni discorso sul piacere non può che essere l'introduzione a qualcosa che non verrà mai scritto fino in fondo.</p>
+
+    <div class="compare">
+      <div class="col plaisir">
+        <h3>Plaisir · Piacere</h3>
+        <ul>
+          <li>Testo legato alla <em>cultura</em>: non rompe con essa, la conferma</li>
+          <li>Nasce da una lettura fluida, confortevole</li>
+          <li>Compatibile con pratiche di lettura correnti, «leggibili»</li>
+          <li>Il soggetto lettore resta stabile, sicuro di sé</li>
+          <li>È <em>dicibile</em>: se ne può parlare, perché occupa un luogo riconoscibile nella cultura</li>
+        </ul>
+      </div>
+      <div class="col jouissance">
+        <h3>Jouissance · Godimento</h3>
+        <ul>
+          <li>Testo che <em>mette in crisi</em> le certezze storico-culturali del lettore</li>
+          <li>Provoca una perdita, uno smarrimento, quasi un mancamento</li>
+          <li>Associato al testo scrivibile, che eccede le convenzioni</li>
+          <li>Il soggetto lettore viene scosso, perde la consistenza del proprio io</li>
+          <li>È <em>in-dicibile</em> e <span class="kw">atopos</span>: senza luogo, senza sede stabile nel discorso critico</li>
+        </ul>
+      </div>
+    </div>
+    <div class="vs">una distinzione dai confini non netti</div>
+    <p style="max-width:720px; color:var(--ink-soft); font-size:.96rem;">Barthes stesso avverte che la linea fra le due categorie non è mai perfettamente tracciabile: uno stesso testo può, in momenti diversi della lettura, offrire piacere e produrre godimento. Ciò che conta è lo spostamento del centro della riflessione critica dalla struttura del testo al <span class="kw">corpo del lettore</span> che lo attraversa: leggere, per Barthes, è un'esperienza fisica prima ancora che intellettuale.</p>
+
+    <h3 style="margin-top:2.6rem;">Che cosa si intende esattamente per «godimento»</h3>
+    <p style="max-width:720px; color:var(--ink-soft); font-size:.96rem;">Il termine francese <span class="kw">jouissance</span> è più forte e più ambiguo dell'italiano «godimento»: nell'uso comune francese indica insieme il possesso pieno di qualcosa e, in senso sessuale, l'orgasmo. Barthes lo sceglie apposta per marcare una rottura rispetto al semplice piacere estetico o intellettuale. Non si tratta di un piacere più intenso in grado quantitativo, ma di un'esperienza <em>qualitativamente diversa</em>: mentre il piacere conferma il lettore nella sua identità culturale, il godimento la fa vacillare.</p>
+
+    <figure class="pullquote">
+      <blockquote>Il piacere del testo è quando il mio corpo va dietro alle proprie idee.</blockquote>
+      <cite>Le plaisir du texte, 1973</cite>
+    </figure>
+    <p class="quote-note">Il corpo, per Barthes, non coincide con la mente razionale del lettore: ha una sua autonoma capacità di reagire al testo, indipendente dalle idee che il lettore crede consapevolmente di avere. Leggere è quindi anche un fatto fisiologico, quasi involontario.</p>
+
+    <p style="max-width:720px; color:var(--ink-soft); font-size:.96rem; margin-top:2rem;">Per Barthes il godimento riguarda soprattutto i testi che lavorano ai margini della lingua, che eccedono la grammatica e la leggibilità immediata: testi «impossibili», che non si lasciano ridurre a un giudizio critico di valore («è bello», «è ben scritto»), perché sfuggono agli stessi criteri con cui la critica giudica. Per questo Barthes può dire che il testo di godimento è <em>fuori-critica</em>: se ne può parlare solo indirettamente, «tra le righe», producendo a propria volta un altro testo, mai descrivendolo dall'esterno.</p>
+
+    <figure class="pullquote">
+      <blockquote>La lettera è il suo piacere, ne è ossessionato.</blockquote>
+      <cite>Le plaisir du texte, 1973</cite>
+    </figure>
+    <p class="quote-note">Con questa immagine Barthes descrive lo scrittore «di piacere»: uno scrittore che accetta la lettera del proprio testo, cioè la parola scritta così com'è, senza volerla continuamente eccedere o tradire.</p>
+
+    <p style="max-width:720px; color:var(--ink-soft); font-size:.96rem; margin-top:2rem;">Da qui la celebre definizione della scrittura come <span class="kw">scienza dei godimenti del linguaggio</span>: per Barthes ogni testo è un esempio di <em>ars erotica</em>, un'arte del piacere, non un semplice atto comunicativo o un metalinguaggio neutro. Il godimento, aggiunge Barthes, non appartiene alla cultura di massa, che tende ad appiattire ogni esperienza sull'appagamento immediato del piacere: è piuttosto lacerazione, non mescolanza rassicurante. È per questo che Barthes sogna una storia della scrittura che sia in realtà la storia di tutti i piaceri che le società, nel corso della storia, hanno rifiutato o vietato.</p>
+
+    <figure class="pullquote">
+      <blockquote>La triste, stupida, tragica storia di tutti i piaceri…</blockquote>
+      <cite>Le plaisir du texte, 1973</cite>
+    </figure>
+
+    <p style="max-width:720px; color:var(--ink-soft); font-size:.96rem; margin-top:2rem;">Un'ultima precisazione utile per l'orale: il piacere, per Barthes, non è affatto un gradino inferiore o preparatorio rispetto al godimento nel senso di qualcosa di meno nobile. È piuttosto il suo punto di partenza necessario, ma anche ciò che rischia di <em>nasconderlo e inaridirlo</em>: proprio perché il piacere è dicibile e rassicurante, può diventare un modo per non affrontare la scossa, più radicale e più difficile da attraversare, del godimento vero e proprio.</p>
+
+    <div class="summary-table-wrap">
+      <table class="summary-table">
+        <caption>Plaisir e jouissance a confronto</caption>
+        <thead>
+          <tr>
+            <th scope="col">Criterio</th>
+            <th scope="col" class="col-plaisir">Plaisir · Piacere</th>
+            <th scope="col" class="col-jouissance">Jouissance · Godimento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Rapporto con la cultura</th>
+            <td>La conferma, vi si appoggia</td>
+            <td>La mette in crisi, la eccede</td>
+          </tr>
+          <tr>
+            <th scope="row">Effetto sul lettore</th>
+            <td>Euforia, appagamento, agio</td>
+            <td>Scossa, perdita, mancamento</td>
+          </tr>
+          <tr>
+            <th scope="row">Il soggetto lettore</th>
+            <td>Resta stabile, sicuro di sé</td>
+            <td>Perde la consistenza del proprio io</td>
+          </tr>
+          <tr>
+            <th scope="row">Tipo di testo</th>
+            <td>Prevalentemente leggibile (<em>lisible</em>)</td>
+            <td>Prevalentemente scrivibile (<em>scriptible</em>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Rapporto con la critica</th>
+            <td>Dicibile: se ne può parlare</td>
+            <td>In-dicibile e <span class="kw">atopos</span>: fuori-critica</td>
+          </tr>
+          <tr>
+            <th scope="row">Analogia proposta da Barthes</th>
+            <td>Lo scrittore «accetta la lettera»</td>
+            <td>Il corpo che «va dietro alle proprie idee»</td>
+          </tr>
+          <tr>
+            <th scope="row">Rischio opposto</th>
+            <td>Può nascondere e inaridire il godimento</td>
+            <td>Può annoiare, essere respinto come «impossibile»</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- GLOSSARIO -->
+  <section class="panel" id="glossario">
+    <p class="intro">I termini chiave del lessico barthesiano, utili per l'orale e per l'analisi testuale.</p>
+    <input type="text" class="glossary-search" id="glossSearch" placeholder="Cerca un termine (es. punctum, mito, scrivibile...)">
+    <dl class="gloss" id="glossList"></dl>
+    <p class="gloss-empty" id="glossEmpty">Nessun termine trovato.</p>
+
+    <div class="sources">
+      <h4>Fonti</h4>
+      <ul>
+        <li>Treccani, Enciclopedia — <em>voce «Barthes, Roland»</em></li>
+        <li>Wikipedia (IT) — <em>«La morte dell'autore»</em></li>
+        <li>Bompiani — <em>profilo autore e bibliografia</em></li>
+        <li>The Pleasure of the Text — <em>voce enciclopedica sull'opera del 1973</em></li>
+        <li>Il Tascabile — <em>«Roland Barthes, l'incompiuto»</em></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>Prof. Ronzio · materiale didattico per la Maturità</footer>
+
+<script>
+// TAB NAVIGATION
+const tabButtons = document.querySelectorAll('nav.tabs button');
+const panels = document.querySelectorAll('section.panel');
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ACCORDION
+document.querySelectorAll('.acc-head').forEach(head=>{
+  head.addEventListener('click', ()=>{
+    const item = head.parentElement;
+    const body = item.querySelector('.acc-body');
+    const isOpen = item.classList.contains('open');
+    // chiudi tutti
+    document.querySelectorAll('.acc-item').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.acc-body').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 40 + 'px';
+    }
+  });
+});
+// apri il primo accordion di default
+window.addEventListener('load', ()=>{
+  const first = document.querySelector('.acc-item.open .acc-body');
+  if(first) first.style.maxHeight = first.scrollHeight + 40 + 'px';
+});
+
+// GLOSSARIO
+const glossary = [
+  {term:"Biografema", def:"Dettaglio minimo, gusto o inflessione capace di evocare una figura biografica senza pretesa di ricostruzione completa o oggettiva. Concetto introdotto in Sade, Fourier, Loyola (1971)."},
+  {term:"Codice (in S/Z)", def:"Uno dei cinque assi di lettura (ermeneutico, proairetico, semico, simbolico, culturale/di riferimento) attraverso cui Barthes scompone la novella Sarrasine di Balzac."},
+  {term:"Connotazione", def:"Significato secondario, culturale e soggettivo, che si aggiunge al significato denotativo (letterale) di un segno; strumento chiave dell'analisi semiologica dei miti d'oggi."},
+  {term:"Jouissance (godimento)", def:"Piacere radicale, quasi destabilizzante, prodotto da un testo che mette in crisi le certezze storiche e culturali del lettore. Contrapposto al plaisir."},
+  {term:"Leggibile (lisible)", def:"Tipo di testo che il lettore consuma in modo relativamente passivo, perché rispetta le convenzioni narrative e i codici culturali attesi. Contrapposto allo scrivibile."},
+  {term:"Mito (mythe)", def:"Nel linguaggio di Mythologies (1957), una «parola» culturale che naturalizza contenuti storici e ideologici, facendoli apparire come fatti ovvi ed eterni."},
+  {term:"Morte dell'autore", def:"Tesi del saggio omonimo (1967-68): l'autore non è il garante ultimo del senso di un testo, che si costituisce piuttosto nell'incontro con il lettore."},
+  {term:"Nouvelle critique", def:"Corrente della critica letteraria francese del dopoguerra, di cui Barthes è tra i maggiori esponenti, contrapposta alla critica accademica tradizionale legata a Sainte-Beuve."},
+  {term:"Plaisir (piacere)", def:"Godimento «leggero» del testo, compatibile con la cultura e le competenze del lettore, che non ne scardina le certezze. Contrapposto alla jouissance."},
+  {term:"Punctum", def:"In La chambre claire (1980), il dettaglio imprevisto e personale di una fotografia che «punge» e ferisce lo spettatore, sottraendosi a ogni codice culturale condiviso."},
+  {term:"Scrivibile (scriptible)", def:"Tipo di testo che richiede al lettore un lavoro attivo di produzione del senso, aprendosi a una pluralità di significati non gerarchizzata. Ideale della letteratura moderna secondo S/Z."},
+  {term:"Semiologia", def:"Scienza dei segni applicata da Barthes oltre il linguaggio verbale, a fenomeni come la moda, la pubblicità, lo spettacolo, letti come sistemi di significazione."},
+  {term:"Studium", def:"In La chambre claire, l'interesse culturale e informativo, medio e condiviso, che proviamo osservando una fotografia. Contrapposto al punctum."},
+  {term:"Struttura (strutturalismo)", def:"Metodo che analizza i fenomeni culturali come sistemi di relazioni interne, derivato dalla linguistica di Saussure; prima fase, poi progressivamente superata, del pensiero di Barthes."},
+  {term:"Testo (texte)", def:"Concetto che, dopo S/Z, sostituisce quello di «opera»: non oggetto chiuso e stabile, ma tessuto plurale di significanti che si costituisce nell'atto della lettura."}
+];
+
+const glossList = document.getElementById('glossList');
+const glossEmpty = document.getElementById('glossEmpty');
+const glossSearch = document.getElementById('glossSearch');
+
+function renderGlossary(filter=''){
+  const f = filter.trim().toLowerCase();
+  glossList.innerHTML = '';
+  let count = 0;
+  glossary
+    .slice()
+    .sort((a,b)=>a.term.localeCompare(b.term,'it'))
+    .forEach(entry=>{
+      const match = entry.term.toLowerCase().includes(f) || entry.def.toLowerCase().includes(f);
+      if(match){
+        count++;
+        const div = document.createElement('div');
+        div.className = 'gloss-entry';
+        div.innerHTML = `<dt>${entry.term}</dt><dd>${entry.def}</dd>`;
+        glossList.appendChild(div);
+      }
+    });
+  glossEmpty.style.display = count === 0 ? 'block' : 'none';
+}
+renderGlossary();
+glossSearch.addEventListener('input', e=>renderGlossary(e.target.value));
+</script>
+
+</body>
+</html>
